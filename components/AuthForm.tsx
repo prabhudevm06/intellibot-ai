@@ -28,7 +28,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
-      router.replace("/chat");
+      router.replace("/");
       router.refresh();
     } catch (err) {
       setError(err instanceof TypeError ? "Cannot reach the server. Is it running?" : (err as Error).message);
