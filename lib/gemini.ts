@@ -61,6 +61,7 @@ function friendlyError(error: unknown): LlmError {
   if (error instanceof LlmError) return error;
 
   const detail = getErrorMessage(error);
+  console.error("[gemini] request failed:", detail);
   const lower = detail.toLowerCase();
 
   if (/aborterror|aborted/.test(lower)) {
@@ -160,7 +161,12 @@ export async function* streamGemini(
     : SYSTEM_PROMPT;
 
   const timeoutController = new AbortController();
-  const timeout = setTimeout(() => timeoutController.abort(), 30_000);
+  const IDLE_TIMEOUT_MS = 60_000;
+  let timeout = setTimeout(() => timeoutController.abort(), IDLE_TIMEOUT_MS);
+  const resetTimeout = () => {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => timeoutController.abort(), IDLE_TIMEOUT_MS);
+  };
 
   const combinedController = new AbortController();
   const forwardAbort = () => combinedController.abort();
@@ -175,6 +181,7 @@ export async function* streamGemini(
       model,
       temperature: 0.7,
       maxOutputTokens: 4096,
+      maxRetries: 1,
       baseUrl: base,
       streaming: true,
     });
@@ -204,6 +211,7 @@ export async function* streamGemini(
     let produced = false;
 
     for await (const chunk of stream) {
+      resetTimeout();
       if (combinedController.signal.aborted) {
         throw new Error(timeoutController.signal.aborted ? "Gemini request timed out." : "The request was aborted.");
       }
