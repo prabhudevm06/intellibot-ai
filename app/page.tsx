@@ -2,7 +2,9 @@ import Link from "next/link";
 import { BookOpen, Code2, FileText, History, Languages, Sigma, Zap } from "lucide-react";
 import { Wordmark } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { HomeConversations } from "@/components/HomeConversations";
 import { getSessionUser } from "@/lib/auth";
+import { prisma } from "@/lib/db";
 
 const features = [
 	{ icon: Zap, title: "Streaming answers", text: "Replies appear word by word, and you can stop one mid-way." },
@@ -15,6 +17,16 @@ const features = [
 
 export default async function Landing() {
 	const user = await getSessionUser();
+	const savedConversations = user
+		? (
+				await prisma.conversation.findMany({
+					where: { userId: user.id },
+					orderBy: { updatedAt: "desc" },
+					take: 12,
+					select: { id: true, title: true, updatedAt: true },
+				})
+			).map((c) => ({ id: c.id, title: c.title, updatedAt: c.updatedAt.toISOString() }))
+		: [];
 
 	return (
 		<div className="min-h-screen">
@@ -74,6 +86,8 @@ export default async function Landing() {
 					<div className="mt-4 rounded-xl border border-[var(--line)] px-3.5 py-3 text-sm text-[var(--muted)]">Ask a follow-up question…</div>
 				</div>
 			</section>
+
+			{user && <HomeConversations initialConversations={savedConversations} />}
 
 			<section className="mx-auto max-w-6xl px-5 pb-24">
 				<h2 className="text-2xl font-semibold tracking-tight">What you can do with it</h2>

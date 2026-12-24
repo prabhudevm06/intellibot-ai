@@ -163,6 +163,18 @@ export function ChatApp() {
         const me = await api<{ user: User }>("/api/auth/me");
         setUser(me.user);
         await loadConvos();
+        const selectedId = new URLSearchParams(window.location.search).get("c");
+        if (selectedId) {
+          const data = await api<{ conversation: { id: string; title: string; messages: ChatMessage[]; documents: DocItem[] } }>(
+            `/api/conversations/${encodeURIComponent(selectedId)}`
+          ).catch(() => null);
+          if (data) {
+            setActiveId(data.conversation.id);
+            setTitle(data.conversation.title);
+            setMessages(data.conversation.messages);
+            setDocs(data.conversation.documents);
+          }
+        }
       } catch (e) {
         if (!(await handleAuthError(e))) setError((e as Error).message);
       }
