@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { BookOpen, Code2, FileText, History, Languages, Sigma, Zap } from "lucide-react";
 import { Wordmark } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -15,7 +14,7 @@ const features = [
 ];
 
 export default async function Landing() {
-	if (await getSessionUser()) redirect("/chat");
+	const user = await getSessionUser();
 
 	return (
 		<div className="min-h-screen">
@@ -23,8 +22,14 @@ export default async function Landing() {
 				<Wordmark />
 				<nav className="flex items-center gap-2">
 					<ThemeToggle />
-					<Link href="/login" className="btn-ghost hidden sm:inline-flex">Log in</Link>
-					<Link href="/register" className="btn-primary">Get started</Link>
+					{user ? (
+						<Link href="/chat" className="btn-primary">Open chat</Link>
+					) : (
+						<>
+							<Link href="/login" className="btn-ghost hidden sm:inline-flex">Log in</Link>
+							<Link href="/register" className="btn-primary">Get started</Link>
+						</>
+					)}
 				</nav>
 			</header>
 
@@ -40,8 +45,14 @@ export default async function Landing() {
 						StudyBuddy AI is a Gemini-powered assistant for explanations, code, maths and documents. It remembers the whole conversation and keeps everything in your account.
 					</p>
 					<div className="mt-8 flex flex-wrap gap-3">
-						<Link href="/register" className="btn-primary px-6 py-3 text-base">Start chatting free</Link>
-						<Link href="/login" className="btn-ghost px-6 py-3 text-base">I already have an account</Link>
+						{user ? (
+							<Link href="/chat" className="btn-primary px-6 py-3 text-base">Open chat</Link>
+						) : (
+							<>
+								<Link href="/register" className="btn-primary px-6 py-3 text-base">Start chatting free</Link>
+								<Link href="/login" className="btn-ghost px-6 py-3 text-base">I already have an account</Link>
+							</>
+						)}
 					</div>
 				</div>
 
