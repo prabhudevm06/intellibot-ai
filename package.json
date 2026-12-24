@@ -1,0 +1,55 @@
+{
+  "name": "studybuddy-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StudyBuddy AI - educational LLM chatbot (college engineering project)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:setup": "prisma generate && prisma migrate deploy",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.6",
+    "@langchain/google-genai": "^2.3.11",
+    "@libsql/client": "0.8.1",
+    "@prisma/adapter-libsql": "6.19.0",
+    "@prisma/client": "6.19.0",
+    "bcryptjs": "2.4.3",
+    "extend": "^3.0.2",
+    "highlight.js": "11.10.0",
+    "jose": "5.9.6",
+    "langchain": "^1.6.12",
+    "lucide-react": "0.453.0",
+    "next": "14.2.35",
+    "pdf-parse": "1.1.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-markdown": "9.0.1",
+    "rehype-highlight": "7.0.1",
+    "remark-gfm": "4.0.0",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "2.4.6",
+    "@types/node": "20.17.6",
+    "@types/pdf-parse": "1.1.4",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "autoprefixer": "10.4.20",
+    "eslint": "8.57.1",
+    "eslint-config-next": "14.2.35",
+    "postcss": "8.4.49",
+    "prisma": "6.19.0",
+    "tailwindcss": "3.4.14",
+    "typescript": "5.6.3"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
